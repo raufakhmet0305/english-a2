@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English A2 — Подготовка к экзамену | Pre-Intermediate</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h1>English A2</h1>
+        <p class="subtitle">Pre-Intermediate</p>
+        <button class="close-sidebar" id="closeSidebar" aria-label="Закрыть меню">×</button>
+      </div>
+      <div class="progress-box">
+        <div class="progress-label">Прогресс</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">0 / 36 тем</div>
+      </div>
+      <nav class="topic-list" id="topicList">
+        <!-- Topics will be inserted by JS -->
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+        <h2 id="pageTitle">Добро пожаловать</h2>
+        <div class="topbar-actions">
+          <button class="btn-reset" id="resetProgress" title="Сбросить прогресс">↺</button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <!-- Home or topic content -->
+        <section class="home" id="homeView">
+          <div class="hero">
+            <h2>Подготовка к экзамену по английскому</h2>
+            <p class="lead">Уровень <strong>Pre-Intermediate (A2)</strong>. 36 тем из курса English File.</p>
+            <p>Выбирай тему слева → читай конспект → смотри видео → проходи тест. Всё просто и удобно.</p>
+          </div>
+
+          <div class="features">
+            <div class="feature-card">
+              <div class="feature-icon">📝</div>
+              <h3>Короткие конспекты</h3>
+              <p>Правила простым языком + примеры</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🎬</div>
+              <h3>Видеоуроки</h3>
+              <p>Ссылки на лучшие бесплатные видео</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">✅</div>
+              <h3>Тесты</h3>
+              <p>Проверь себя сразу после изучения</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📊</div>
+              <h3>Прогресс</h3>
+              <p>Отмечай пройденные темы</p>
+            </div>
+          </div>
+
+          <div class="quick-start">
+            <h3>Как пользоваться</h3>
+            <ol>
+              <li>Открой любую тему в меню слева</li>
+              <li>Прочитай конспект и примеры</li>
+              <li>Посмотри рекомендованные видео</li>
+              <li>Пройди тест и отметь тему как изученную</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="topic-view hidden" id="topicView">
+          <div class="topic-header">
+            <span class="topic-number" id="topicNumber"></span>
+            <h2 id="topicTitle"></h2>
+            <button class="btn mark-done" id="markDoneBtn">Отметить как изученную</button>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="notes">Конспект</button>
+            <button class="tab" data-tab="videos">Видео</button>
+            <button class="tab" data-tab="quiz">Тест</button>
+          </div>
+
+          <div class="tab-content" id="notesTab">
+            <div class="notes" id="notesContent"></div>
+          </div>
+
+          <div class="tab-content hidden" id="videosTab">
+            <div class="videos" id="videosContent"></div>
+          </div>
+
+          <div class="tab-content hidden" id="quizTab">
+            <div class="quiz" id="quizContent">
+              <div id="quizQuestions"></div>
+              <div class="quiz-actions">
+                <button class="btn primary" id="checkQuiz">Проверить ответы</button>
+                <button class="btn" id="resetQuiz">Сбросить</button>
+              </div>
+              <div id="quizResult" class="quiz-result hidden"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
